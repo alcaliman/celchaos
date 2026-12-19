@@ -6,7 +6,7 @@ Python library for computing chaos indicators of planetary systems using [REBOUN
 
 - **MEGNO (`compute_megno`)**: Time-averaged Mean Exponential Growth factor of Nearby Orbits using REBOUND's variational equations, introduced by Cincotta & Simó (2000) and Cincotta, Giordano, & Simó (2003).
 - **PACFI (`compute_pacfi`, `pacfi_from_series`)**: Partial Autocorrelation Function Index, an improved version of the Autocorrelation Function Indicator (ACFI) introduced by Carruba et al. (2021). It can be computed on the fly during a REBOUND integration or directly from an existing 1D orbital-element time series.
-- **Pseudo-Diffusion Exponent (`compute_sdi`)**: Generalized Polynomial Chaos Expansion (gPCE) stochastic dynamical indicator measuring phase-space diffusion under small parametric perturbations via Chebyshev quadrature (`chaospy`), based on Vasile & Manzi (2023).
+- **Pseudo-Diffusion Exponent (`compute_sdi`)**: Generalized Polynomial Chaos Expansion (gPCE) stochastic dynamical indicator measuring phase-space diffusion under small parametric perturbations to the mass of the central star via Chebyshev quadrature ([chaospy](https://chaospy.readthedocs.io/en/master/)), based on Vasile & Manzi (2023).
 
 All three integration-based indicators support returning either the full evolution (`num_saved_points > 1`) or only the final value at `t_max` (`num_saved_points = 1`). Early termination events (collisions, escapes, or hyperbolic orbits) are flagged via the returned status (`1` for completed, `0` for early termination), with remaining entries padded using a configurable `penalty_value`.
 
@@ -17,13 +17,13 @@ Requires Python 3.10+ and REBOUND 4.0+.
 Install directly from GitHub:
 
 ```bash
-pip install git+[https://github.com/](https://github.com/)alcaliman/celchaos.git
+pip install git+[https://github.com/alcaliman/celchaos.git](https://github.com/alcaliman/celchaos.git)
 ```
 
 For local development (including tests and plotting examples):
 
 ```bash
-git clone [https://github.com/](https://github.com/)alcaliman/celchaos.git
+git clone [https://github.com/alcaliman/celchaos.git](https://github.com/alcaliman/celchaos.git)
 cd celchaos
 pip install -e ".[dev,examples]"
 ```
@@ -65,7 +65,6 @@ t_sdi, sdi_vals, status = compute_sdi(
     sim,
     t_max=5000.0,
     num_saved_points=51,
-    uncertainty_percent=1e-9,
     poly_order=4,
     quad_order=8,
 )
@@ -110,3 +109,5 @@ pytest -v
   - Carruba, V., Aljbaae, S., Domingos, R. C., Huaman, M., & Barletta, W. (2021). *Chaos identification through the autocorrelation function indicator (ACFI)*. Celestial Mechanics and Dynamical Astronomy, 133, Article 38. https://doi.org/10.1007/s10569-021-10036-6
 - **Pseudo-Diffusion Exponent**:
   - Vasile, M., & Manzi, M. (2023). *Polynomial stochastic dynamical indicators*. Celestial Mechanics and Dynamical Astronomy, 135(1), Article 4. https://doi.org/10.1007/s10569-022-10116-1
+- **chaospy**:
+  - Feinberg, J., & Langtangen, H. P. (2015). *Chaospy: An open source tool for designing methods of uncertainty quantification*. Journal of Computational Science, 11, 46–57. https://doi.org/10.1016/j.jocs.2015.08.008
