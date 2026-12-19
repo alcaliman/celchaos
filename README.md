@@ -31,6 +31,7 @@ pip install -e ".[dev,examples]"
 ## Quick Start
 
 ```python
+import matplotlib.pyplot as plt
 import numpy as np
 import rebound
 from celchaos import compute_megno, compute_pacfi, compute_sdi
@@ -45,29 +46,59 @@ sim.add(m=1e-4, a=1.0, e=0.01)
 sim.add(m=1e-4, a=2.0, e=0.01)
 sim.add(m=1e-4, a=3.5, e=0.01)
 
+t_max = 1e5
+num_saved_points = 200
+
 # Time-averaged MEGNO
-t_megno, megno_vals, status = compute_megno(
-    sim, t_max=5000.0, num_saved_points=500, seed=42
+t_megno, megno_vals, status_megno = compute_megno(
+    sim, t_max=t_max, num_saved_points=num_saved_points, seed=42
 )
 
-# Rolling PACFI
-t_pacfi, pacfi_vals, status = compute_pacfi(
+# Rolling PACFI (sampling interval dt_save = 10)
+t_pacfi, pacfi_vals, status_pacfi = compute_pacfi(
     sim,
-    t_max=5000.0,
+    t_max=t_max,
     num_steps=10001,
-    num_saved_points=100,
+    num_saved_points=num_saved_points,
     lag_initial=200,
     lag_final=500,
 )
 
 # Pseudo-Diffusion Exponent
-t_sdi, sdi_vals, status = compute_sdi(
+t_sdi, sdi_vals, status_sdi = compute_sdi(
     sim,
-    t_max=5000.0,
-    num_saved_points=51,
+    t_max=t_max,
+    num_saved_points=num_saved_points,
     poly_order=4,
     quad_order=8,
 )
+
+# Plot the evolution of all three indicators
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.8), constrained_layout=True)
+
+axes[0].plot(t_megno, megno_vals)
+axes[0].axhline(
+    2.0, color="gray", linestyle="--", linewidth=1, label=r"$\langle Y \rangle = 2$"
+)
+axes[0].set_title("MEGNO")
+axes[0].set_xlabel("Time [yr]")
+axes[0].set_ylabel(r"$\langle Y \rangle$")
+axes[0].legend()
+
+axes[1].plot(t_pacfi, pacfi_vals)
+axes[1].set_title("PACFI")
+axes[1].set_xlabel("Time [yr]")
+axes[1].set_ylabel("PACFI")
+
+axes[2].plot(t_sdi, sdi_vals)
+axes[2].set_title("Pseudo-Diffusion Exponent")
+axes[2].set_xlabel("Time [yr]")
+axes[2].set_ylabel("SDI")
+
+for ax in axes:
+    ax.grid(True, alpha=0.3)
+
+plt.show()
 ```
 
 To compute PACFI directly from an existing 1D orbital-element time series:
