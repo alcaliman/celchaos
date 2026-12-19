@@ -7,8 +7,8 @@ import chaospy
 def compute_sdi(
     sim,
     t_max,
-    num_saved_points=500,
-    uncertainty_percent=1e-5,
+    num_saved_points=200,
+    uncertainty_percent=1e-9,
     poly_order=4,
     quad_order=8,
     penalty_value=20.0,
@@ -27,11 +27,11 @@ def compute_sdi(
     t_max : float
         Total integration time in the simulation's time units.
     num_saved_points : int, optional
-        Number of evaluation times saved in the output arrays (default: 500).
+        Number of evaluation times saved in the output arrays (default: 200).
         If set to ``1``, only the final state at ``t_max`` is evaluated.
     uncertainty_percent : float, optional
         Relative half-width of the stellar mass perturbation on ``[-1, 1]``
-        (default: 1e-5).
+        (default: 1e-9).
     poly_order : int, optional
         Maximum degree of the Chebyshev polynomials of the second kind
         (default: 4).

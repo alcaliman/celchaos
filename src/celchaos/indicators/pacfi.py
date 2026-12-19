@@ -74,8 +74,8 @@ def pacfi_from_series(
 def compute_pacfi(
     sim,
     t_max,
-    num_steps=100000,
-    num_saved_points=1000,
+    num_steps=10001,
+    num_saved_points=200,
     lag_initial=200,
     lag_final=500,
     pacfi_threshold=0.05,
@@ -96,10 +96,10 @@ def compute_pacfi(
         Total integration time in the simulation's time units.
     num_steps : int, optional
         Number of sampled points along ``[0, t_max]`` used to build each
-        planet's semi-major axis time series (default: 100000).
+        planet's semi-major axis time series (default: 10001).
     num_saved_points : int, optional
         Number of PACFI evaluation times saved in the output arrays
-        (default: 1000). If set to ``1``, only the final value at ``t_max``
+        (default: 200). If set to ``1``, only the final value at ``t_max``
         is evaluated.
     lag_initial : int, optional
         Starting lag index (inclusive) of the PACF window (default: 200).
