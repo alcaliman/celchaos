@@ -1,11 +1,11 @@
 # celchaos
 
-Python library for computing chaos indicators of planetary systems using [REBOUND](https://rebound.readthedocs.io/).
+Python library for computing chaos indicators (MEGNO, PACFI, Pseudo-Diffusion Exponent) of planetary systems using [REBOUND](https://rebound.readthedocs.io/). If you use it for publication, please refer to "celchaos (Caliman & Libert, 2026)".
 
 ## Indicators
 
 - **MEGNO (`compute_megno`)**: Time-averaged Mean Exponential Growth factor of Nearby Orbits using REBOUND's variational equations, introduced by Cincotta & Simó (2000) and Cincotta, Giordano, & Simó (2003).
-- **PACFI (`compute_pacfi`, `pacfi_from_series`)**: Partial Autocorrelation Function Index, an improved version of the Autocorrelation Function Indicator (ACFI) introduced by Carruba et al. (2021). It can be computed on the fly during a REBOUND integration or directly from an existing 1D orbital-element time series.
+- **PACFI (`compute_pacfi`, `pacfi_from_series`)**: Partial Autocorrelation Function Index, an improved version of the Autocorrelation Function Indicator (ACFI) introduced by Carruba et al. (2021). It can be computed during a REBOUND integration or directly from an existing 1D orbital-element time series.
 - **Pseudo-Diffusion Exponent (`compute_sdi`)**: Generalized Polynomial Chaos Expansion (gPCE) stochastic dynamical indicator measuring phase-space diffusion under small parametric perturbations to the mass of the central star via Chebyshev quadrature ([chaospy](https://chaospy.readthedocs.io/en/master/)), based on Vasile & Manzi (2023).
 
 All three integration-based indicators support returning either the full evolution (`num_saved_points > 1`) or only the final value at `t_max` (`num_saved_points = 1`). Early termination events (collisions, escapes, or hyperbolic orbits) are flagged via the returned status (`1` for completed, `0` for early termination), with remaining entries padded using a configurable `penalty_value`.
@@ -133,6 +133,8 @@ pytest -v
 
 ## References
 
+- **celchaos**:
+  - Caliman and Libert, 2026, A&A, accepted
 - **MEGNO**:
   - Cincotta, P. M., & Simó, C. (2000). *Simple tools to study global dynamics in non-axisymmetric galactic potentials – I*. Astronomy and Astrophysics Supplement Series, 147(2), 205–228. https://doi.org/10.1051/aas:2000108
   - Cincotta, P. M., Giordano, C. M., & Simó, C. (2003). *Phase space structure of multi-dimensional systems by means of the mean exponential growth factor of nearby orbits*. Physica D: Nonlinear Phenomena, 182(3–4), 151–178. https://doi.org/10.1016/S0167-2789(03)00103-9
